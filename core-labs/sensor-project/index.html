@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor Project · August Bae</title>
+<link rel="preconnect" href="https://api.fonts.coollabs.io" crossorigin>
+<link href="https://api.fonts.coollabs.io/css2?family=Montserrat:wght@200..900&family=Montserrat+Alternates:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body id="top" class="project-page">
+<a class="back-link" href="../../index.html#work">← Portfolio</a>
+
+<nav class="project-side-nav" aria-label="Sensor project sections">
+  <a href="#summary">Summary</a>
+  <a href="#components">Inputs</a>
+  <a href="#wiring">Wiring</a>
+  <a href="#process">Process</a>
+  <a href="#code">Code</a>
+  <a href="#reflection">Reflection</a>
+  <a href="#resources">Resources</a>
+</nav>
+
+<main id="main">
+  <header class="hero" aria-labelledby="hero-title">
+    <div class="content-grid">
+      <div>
+        <h1 class="title-text" id="hero-title">SENSOR<br>PROJECT</h1>
+        <p class="hero-lede">I wanted to create a project where I can measure quantitative data of rehabilitative methods for those that have fingers/hands/wrist injuries. The sensors (input) will be used to measure and assist arthritis patients or other patients.</p>
+        <p class="byline">By August Bae</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section project-section" id="summary" aria-labelledby="summary-title">
+    <div class="content-grid">
+      <div>
+        <h2 class="detail-title" id="summary-title">Summary</h2>
+        <dl class="detail-rows">
+          <div class="detail-row">
+            <dt>Touch sensor</dt>
+            <dd>Detects grip strength/pinch force (pressure threshold)</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Tilt sensor</dt>
+            <dd>Tracks wrist movement (angle of inclination) = around ninety degrees</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Rotary encoder</dt>
+            <dd>Measures the range of motion of the bending wrist and how far the knob is turned with fingers (angular rotation)</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Target audience</dt>
+            <dd>Arthritis patients or any patients with hand/wrist injury going through rehabilitation</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section project-section" id="components" aria-labelledby="components-title">
+    <div class="content-grid">
+      <div>
+        <h2 class="detail-title" id="components-title">Inputs &amp; output</h2>
+        <div class="detail-columns">
+          <div>
+            <h3 class="detail-label">Inputs</h3>
+            <ol class="detail-list">
+              <li>Tilt switch (KY-017)</li>
+              <li>Touch sensor</li>
+              <li>Rotary Encoder Module (KY-040)</li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="detail-label">Output</h3>
+            <ol class="detail-list">
+              <li>Piezo Buzzer</li>
+            </ol>
+            <p class="detail-note">3 states: idle, on, off</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section project-section" id="wiring" aria-labelledby="wiring-title">
+    <div class="content-grid">
+      <div>
+        <h2 class="detail-title" id="wiring-title">Wiring</h2>
+        <div class="detail-tables">
+          <div>
+            <h3 class="detail-label" id="wiring-rotary">Rotary Encoder</h3>
+            <table class="wiring-table" aria-labelledby="wiring-rotary">
+              <thead>
+                <tr><th scope="col">Pin</th><th scope="col">Connection</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">CLK</th><td>Digital pin 2</td></tr>
+                <tr><th scope="row">DT</th><td>Digital pin 3</td></tr>
+                <tr><th scope="row">VCC (+)</th><td>5V</td></tr>
+                <tr><th scope="row">GND</th><td>GND</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 class="detail-label" id="wiring-tilt">Tilt Sensor</h3>
+            <table class="wiring-table" aria-labelledby="wiring-tilt">
+              <thead>
+                <tr><th scope="col">Pin</th><th scope="col">Connection</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">VCC (+)</th><td>5V</td></tr>
+                <tr><th scope="row">GND</th><td>GND</td></tr>
+                <tr><th scope="row">SIG/DO</th><td>Analog A1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 class="detail-label" id="wiring-touch">Touch Sensor</h3>
+            <table class="wiring-table" aria-labelledby="wiring-touch">
+              <thead>
+                <tr><th scope="col">Pin</th><th scope="col">Connection</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">VCC (+)</th><td>5V</td></tr>
+                <tr><th scope="row">GND</th><td>GND</td></tr>
+                <tr><th scope="row">AO</th><td>Analog A0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 class="detail-label" id="wiring-buzzer">Piezo Buzzer</h3>
+            <table class="wiring-table" aria-labelledby="wiring-buzzer">
+              <thead>
+                <tr><th scope="col">Pin</th><th scope="col">Connection</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Positive</th><td>Digital pin 8 (audio output)</td></tr>
+                <tr><th scope="row">Negative</th><td>GND</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section project-section" id="process" aria-labelledby="process-title">
+    <div class="content-grid">
+      <div>
+        <h2 class="detail-title" id="process-title">Process</h2>
+        <figure class="process-figure">
+          <div class="process-media">
+            <video class="process-video" src="process-v3.mp4" width="320" height="568" controls playsinline preload="auto" poster="process-poster.jpg" aria-label="Process video of the sensor prototype being built and tested">
+              Your browser does not support HTML5 video. <a href="process-v3.mp4">Open the video file</a>.
+            </video>
+            <img class="process-image" src="process-image.jpg" alt="Photo of the sensor prototype during testing">
+          </div>
+          <figcaption class="process-caption">Process video and photo — building and testing the sensor prototype. <a href="process-v3.mp4" target="_blank" rel="noopener noreferrer">Open video ↗</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section project-section" id="code" aria-labelledby="code-title">
+    <div class="content-grid">
+      <div>
+        <h2 class="detail-title" id="code-title">Code:</h2>
+        <pre class="code-block"><code>const int PinA = 2; //read only pin for Rotary (CLK -&gt; GPIO Digital pin 2)
+const int PinB = 3;
+const int touchPin = A0; //touchsensor
+const int tiltPin = A1; //tiltsensor
+const int buzzerPin = 8; //output pin
+const int pressure = 120; // touch sensor pressure amount
+const int countsPerRevolution = 25; //360 degree is around 25 revolutions/ticks
+const int encoderTarget = 25*2; //360 degrees two times to beep
+
+volatile int encoderCount = 0; //check if the value changed for Rotary encoder (ALWAYS NEEDED FOR updateEncoder())
+bool touchNotified = false; //have i already beeped? yes/no
+bool encoderNotified = false;
+bool tiltNotified = false;
+//bools = true/false (ALL FALSE BECAUSE NOTHING HAPPENED YET, NO BEEPING)
+
+void setup() {
+  pinMode(PinA, INPUT_PULLUP); //input for rotation PULLUP = high/low (PULLUP = HIGH by default)
+  pinMode(PinB, INPUT_PULLUP);
+  pinMode(tiltPin, INPUT_PULLUP); //analog a1 tilt
+  pinMode(buzzerPin, OUTPUT); //beep OUTPUT
+
+  attachInterrupt(digitalPinToInterrupt(PinA), updateEncoder, RISING); //tick count /loop (PIN A LOW -&gt; HIGH) it updates the encoder
+  Serial.begin(9600); //serial monitor at 9600 baud
+}
+
+void loop() {
+  //Touch Sensor
+  int touchValue = analogRead(touchPin); //analog cuz of pressure threshold Not digital
+  bool hasStrongPressure = (touchValue &gt; pressure); //true/false has strong pressure
+
+  if (hasStrongPressure &amp;&amp; !touchNotified) {
+    tone(buzzerPin, 1000, 300); //1000 hz freq, 300 ms
+    touchNotified = true; //has enough pressure
+  } else if (!hasStrongPressure) { //not has strong pressure
+    touchNotified = false;
+    //not enough pressure &lt; 120
+  }
+
+  //Rotary Encoder
+   if (encoderCount &gt;= encoderTarget &amp;&amp; !encoderNotified) { //if encoderTarget = 25*2 has been reached
+    tone(buzzerPin, 1000, 300); //same freq
+    encoderNotified = true;
+
+    noInterrupts();   // stop
+    encoderCount = 0; // reset
+    interrupts();     // again
+  }
+  else if (encoderCount &lt; encoderTarget) {
+    encoderNotified = false;
+  }
+
+  //Tilt Switch
+  int tiltState = digitalRead(tiltPin);
+  if (tiltState == LOW &amp;&amp; !tiltNotified) {
+    tone(buzzerPin, 1000, 300);
+    tiltNotified = true;
+  } else if (tiltState == HIGH) {
+    tiltNotified = false;
+  }
+
+  Serial.print("Pressure: "); //js names on serial monitor
+  Serial.print(touchValue);
+  Serial.print("  Tilt: ");
+  Serial.print(tiltState);
+  Serial.print("  Rotation: ");
+  Serial.println(encoderCount); //println to form new line
+
+  delay(100); //SENDS SERIAL PRINTS 10 TIMES PER SECOND
+}
+
+void updateEncoder() { //pinA (when its low to HIGH)
+  if (digitalRead(PinB) == LOW) { //which direction it is being TURNED
+    encoderCount++;
+  } else {
+    if (encoderCount &gt; 0) {
+      encoderCount--;
+    } else {
+      encoderCount = 0; //when pinB is HIGH, it subtracts, when pinB low, it adds ticks to the rotation
+    }
+  }
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section project-section" id="reflection" aria-labelledby="reflection-title">
+    <div class="content-grid">
+      <div>
+        <h2 class="detail-title" id="reflection-title">Reflection &amp; Improvements</h2>
+        <p class="detail-copy">In the early stages, I tried using a stepper motor to add resistance to the rotary encoder. However, it was too complicated and felt unnecessary, as the stepper motor would just keep spinning on its own without adding resistance to the rotary encoder. It is something I should look into more.</p>
+        <p class="detail-copy">I think the touch sensor is too sensitive, so the pressure testing had some issues where it would sometimes require little to no pressure to beep, even if I set the pressure threshold to a very low number. I believe I need a spring or another sensor that can work better. Some medical devices I can take inspiration from are dynamometers, goniometers, etc. Also, the wiring was messy, so I want to solder next time or utilize the breadboard more efficiently by connecting all 5V sensors to the cathode (+) and GND to the anode (-).</p>
+        <p class="detail-copy">My goal is to create a 3D prototype model that can be attached to the input sensors and an LCD display so that it is easier to measure quantitative data of every action taken. Therefore, it can function as a device that can help rehabilitate the target audience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section project-section" id="resources" aria-labelledby="resources-title">
+    <div class="content-grid">
+      <div>
+        <h2 class="detail-title" id="resources-title">Resources:</h2>
+        <ul class="resource-list">
+          <li><a href="https://projecthub.arduino.cc/hibit/using-touch-sensor-with-arduino-83b957">touch: https://projecthub.arduino.cc/hibit/using-touch-sensor-with-arduino-83b957</a></li>
+          <li><a href="https://arduinomodules.info/ky-017-mercury-switch-module/">ky 017 tilt: https://arduinomodules.info/ky-017-mercury-switch-module/</a></li>
+          <li><a href="https://arduinogetstarted.com/tutorials/arduino-rotary-encoder">ky 040 rotary: https://arduinogetstarted.com/tutorials/arduino-rotary-encoder</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script defer src="../../script.js"></script>
+</body>
+</html>
